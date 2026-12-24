@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100510">
+
+<title>Good Morning, My Princess 🌹</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #43152e 0%, #200b20 45%, #08040d 100%);
+    color: white;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+}
+
+/* Rose background */
+
+.rose-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.rose {
+    position: absolute;
+    opacity: 0.20;
+    animation: floatRose linear infinite;
+    filter: drop-shadow(0 0 15px #ff397e);
+}
+
+@keyframes floatRose {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+    }
+    100% {
+        transform: translateY(-15vh) rotate(360deg);
+    }
+}
+
+/* Main content */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.top-label {
+    color: #ffc2d9;
+    letter-spacing: 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 76px);
+    font-weight: normal;
+    color: #ffe2ec;
+    text-shadow: 0 0 20px #ff4d91,
+                 0 0 45px #e60073;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 15px #ff4d91; }
+    to { text-shadow: 0 0 35px #ff4d91,
+                       0 0 65px #ff006e; }
+}
+
+.subtitle {
+    margin-top: 15px;
+    color: #f8b9d0;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.main-rose {
+    font-size: 100px;
+    margin: 25px 0 10px;
+    animation: rosePulse 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px #ff2e79);
+}
+
+@keyframes rosePulse {
+    0%, 100% { transform: scale(1) rotate(-4deg); }
+    50% { transform: scale(1.12) rotate(4deg); }
+}
+
+/* Greeting display */
+
+.greeting-box {
+    width: min(600px, 95%);
+    min-height: 155px;
+    padding: 28px 15px;
+    margin-top: 20px;
+    border: 1px solid rgba(255, 160, 195, 0.35);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(255, 30, 110, 0.15);
+}
+
+.language {
+    font-size: 13px;
+    color: #ffb4d0;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.greeting {
+    margin-top: 20px;
+    font-size: clamp(28px, 6vw, 43px);
+    color: #fff0f6;
+    transition: opacity 0.5s;
+    overflow-wrap: anywhere;
+}
+
+.counter {
+    margin-top: 15px;
+    color: #dba9bf;
+    font-size: 13px;
+}
+
+/* Message */
+
+.message {
+    max-width: 650px;
+    line-height: 1.9;
+    color: #f4d7e3;
+    font-size: 17px;
+    margin: 35px auto 20px;
+    padding: 0 10px;
+}
+
+.message span {
+    color: #ff8eb8;
+}
+
+/* Buttons */
+
+.controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px 0;
+    width: min(760px, 100%);
+    align-items: center;
+}
+
+.controls button { flex: 1 1 145px; min-width: 0; }
+
+button {
+    border: 1px solid #ff80ac;
+    padding: 13px 25px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #e60073, #8e1459);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #ff3985;
+}
+
+.languages-section {
+    width: min(950px, 100%);
+    margin-top: 55px;
+}
+
+.languages-section h2 {
+    color: #ffd6e6;
+    font-size: 27px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.languages-section p {
+    color: #d9afc3;
+    margin-bottom: 25px;
+}
+
+.language-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+}
+
+.language-card {
+    padding: 15px;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,150,190,0.18);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.language-card:hover {
+    background: rgba(255, 65, 135, 0.15);
+    transform: translateY(-4px);
+    border-color: #ff75a7;
+}
+
+.language-card strong {
+    display: block;
+    font-size: 13px;
+    color: #ff9cbd;
+    margin-bottom: 8px;
+}
+
+.language-card span {
+    color: #fff0f5;
+    font-size: 16px;
+}
+
+footer {
+    margin-top: 55px;
+    padding-bottom: 25px;
+    color: #c88ca7;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.heart {
+    color: #ff4e89;
+}
+
+.music-player {
+    width: min(760px, 100%);
+    margin: 0 auto 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.music-upload {
+    display: inline-block;
+    color: #ffd6e6;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 150, 190, 0.45);
+    border-radius: 24px;
+    background: rgba(255,255,255,0.06);
+}
+
+.music-upload input {
+    display: block;
+    width: 100%;
+    max-width: 230px;
+    margin: 10px auto 0;
+    color: #f8dce8;
+    font-size: 12px;
+}
+
+#musicStatus {
+    color: #dba9bf;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .container { padding: 24px 12px 30px; }
+    .top-label { letter-spacing: 2px; font-size: 10px; margin-bottom: 18px; }
+    h1 { font-size: clamp(36px, 11vw, 54px); }
+    .subtitle { font-size: 16px; margin-top: 10px; }
+    .main-rose { font-size: 76px; margin: 18px 0 6px; }
+    .greeting-box { width: 100%; min-height: 130px; padding: 22px 12px; }
+    .language { letter-spacing: 2px; font-size: 11px; }
+    .greeting { font-size: clamp(25px, 7vw, 36px); margin-top: 14px; }
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 16px 0; }
+    .controls button { width: 100%; min-height: 46px; padding: 11px 8px; font-size: 13px; }
+    .music-player { width: 100%; margin: 0 auto 18px; }
+    .music-upload { width: 100%; max-width: 320px; font-size: 13px; }
+    .music-upload input { max-width: 100%; }
+    #musicStatus { max-width: 100%; padding: 0 8px; }
+    .message { font-size: 14px; line-height: 1.75; margin: 22px auto 15px; padding: 0 4px; }
+    .languages-section { margin-top: 30px; }
+    .languages-section h2 { font-size: 22px; }
+    .language-grid { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+    .language-card { padding: 12px 9px; }
+    .language-card span { font-size: 14px; }
+    footer { margin-top: 35px; letter-spacing: 1px; font-size: 11px; }
+}
+
+@media (max-width: 360px) {
+    .controls { grid-template-columns: 1fr 1fr; }
+    .controls button { font-size: 12px; }
+    .language-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating roses -->
+<div class="rose-background" id="roseBackground"></div>
+<main class="container">
+
+    <div class="top-label">
+        A Beautiful Morning Dedicated To You
+    </div>
+
+    <h1>Good Morning</h1>
+
+    <div class="subtitle">
+        My Princess, My Beautiful World
+    </div>
+
+    <div class="main-rose">🌹</div>
+
+    <div class="greeting-box">
+        <div class="language" id="language">English</div>
+        <div class="greeting" id="greeting">Good Morning</div>
+        <div class="counter" id="counter">1 / 100 Languages</div>
+    </div>
+
+    <div class="controls">
+        <button type="button" id="musicButton">▶ Play Music</button>
+        <button onclick="previousGreeting()">❮ Previous</button>
+        <button onclick="toggleAnimation()" id="playButton">❚❚ Pause</button>
+        <button onclick="nextGreeting()">Next ❯</button>
+    </div>
+
+    <div class="message">
+        Every morning brings a new reason to be grateful,
+        and today I just want to remind you how special you are.
+        <br><br>
+        May your day be filled with
+        <span>happiness, endless blessings, beautiful moments</span>
+        and countless reasons to smile.
+        <br><br>
+        Just like these roses, may your life always bloom
+        with beauty and happiness.
+        <br><br>
+        <span>Have a wonderful morning, My Princess. ❤️</span>
+    </div>
+
+    <div class="languages-section">
+        <h2>100 Languages, One Beautiful Wish 🌍</h2>
+        <p>A little morning greeting from around the world.</p>
+
+        <div class="language-grid" id="languageGrid"></div>
+    </div>
+
+    <footer>
+        MADE WITH <span class="heart">♥</span> AND A THOUSAND ROSES
+    </footer>
+    <!-- Mobile-friendly music player -->
+    <section class="music-player" aria-label="Background music controls">
+        <audio id="backgroundMusic" loop playsinline preload="metadata">
+            <!-- Put your MP3 in the same folder and name it your-song.mp3 -->
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
+
+        <label class="music-upload">
+            Or choose a song from your phone
+            <input type="file" id="musicFile" accept="audio/*">
+        </label>
+        <p id="musicStatus" role="status">Tap Play Music to start. Mobile browsers require a tap before audio can play.</p>
+    </section>
+</main>
+
+<script>
+
+// 100 Good Morning greetings
+
+const greetings = [
+["English", "Good Morning"],
+["Urdu", "صبح بخیر"],
+["Sindhi", "صبح جو سلام"],
+["Arabic", "صباح الخير"],
+["French", "Bonjour"],
+["German", "Guten Morgen"],
+["Italian", "Buongiorno"],
+["Portuguese", "Bom dia"],
+["Turkish", "Günaydın"],
+["Persian", "صبح بخیر"],
+["Hindi", "सुप्रभात"],
+["Bengali", "সুপ্রভাত"],
+["Punjabi", "ਸ਼ੁਭ ਸਵੇਰ"],
+["Chinese", "早上好"],
+["Japanese", "おはようございます"],
+["Korean", "좋은 아침"],
+["Russian", "Доброе утро"],
+["Ukrainian", "Доброго ранку"],
+["Greek", "Καλημέρα"],
+["Dutch", "Goedemorgen"],
+["Swedish", "God morgon"],
+["Norwegian", "God morgen"],
+["Danish", "Godmorgen"],
+["Finnish", "Hyvää huomenta"],
+["Polish", "Dzień dobry"],
+["Czech", "Dobré ráno"],
+["Slovak", "Dobré ráno"],
+["Hungarian", "Jó reggelt"],
+["Romanian", "Bună dimineața"],
+["Bulgarian", "Добро утро"],
+["Serbian", "Добро јутро"],
+["Croatian", "Dobro jutro"],
+["Bosnian", "Dobro jutro"],
+["Slovenian", "Dobro jutro"],
+["Albanian", "Mirëmëngjes"],
+["Macedonian", "Добро утро"],
+["Hebrew", "בוקר טוב"],
+["Thai", "สวัสดีตอนเช้า"],
+["Vietnamese", "Chào buổi sáng"],
+["Indonesian", "Selamat pagi"],
+["Malay", "Selamat pagi"],
+["Filipino", "Magandang umaga"],
+["Swahili", "Habari za asubuhi"],
+["Afrikaans", "Goeiemôre"],
+["Amharic", "እንደምን አደሩ"],
+["Somali", "Subax wanaagsan"],
+["Hausa", "Ina kwana"],
+["Yoruba", "Ẹ káàárọ̀"],
+["Igbo", "Ụtụtụ ọma"],
+["Zulu", "Sawubona ekuseni"],
+["Xhosa", "Molo kusasa"],
+["Irish", "Maidin mhaith"],
+["Welsh", "Bore da"],
+["Scottish Gaelic", "Madainn mhath"],
+["Icelandic", "Góðan daginn"],
+["Estonian", "Tere hommikust"],
+["Latvian", "Labrīt"],
+["Lithuanian", "Labas rytas"],
+["Georgian", "დილა მშვიდობისა"],
+["Armenian", "Բարի լույս"],
+["Azerbaijani", "Sabahınız xeyir"],
+["Kazakh", "Қайырлы таң"],
+["Uzbek", "Xayrli tong"],
+["Kyrgyz", "Кутман таң"],
+["Mongolian", "Өглөөний мэнд"],
+["Nepali", "शुभ प्रभात"],
+["Sinhala", "සුභ උදෑසනක්"],
+["Tamil", "காலை வணக்கம்"],
+["Telugu", "శుభోదయం"],
+["Kannada", "ಶುಭೋದಯ"],
+["Malayalam", "സുപ്രഭാതം"],
+["Marathi", "शुभ सकाळ"],
+["Gujarati", "સુપ્રભાત"],
+["Odia", "ସୁପ୍ରଭାତ"],
+["Assamese", "সুপ্ৰভাত"],
+["Pashto", "سهار مو پخیر"],
+["Kurdish", "Beyanî baş"],
+["Tajik", "Субҳ ба хайр"],
+["Turkmen", "Ertiriňiz haýyrly bolsun"],
+["Tatar", "Хәерле иртә"],
+["Basque", "Egun on"],
+["Catalan", "Bon dia"],
+["Galician", "Bos días"],
+["Maltese", "L-għodwa t-tajba"],
+["Luxembourgish", "Gudde Moien"],
+["Esperanto", "Bonan matenon"],
+["Latin", "Bonum mane"],
+["Haitian Creole", "Bonjou"],
+["Hawaiian", "Aloha kakahiaka"],
+["Maori", "Ata mārie"],
+["Samoan", "Manuia le taeao"],
+["Tongan", "Mālō e lelei"],
+["Fijian", "Yadra"],
+["Quechua", "Allin p'unchay"],
+["Guarani", "Mba'éichapa"],
+["Māori", "Ata mārie"],
+["Khmer", "អរុណសួស្តី"],
+["Lao", "ສະບາຍດີຕອນເຊົ້າ"],
+["Burmese", "မင်္ဂလာနံနက်ခင်းပါ"],
+["Tibetan", "ཞོགས་པ་བདེ་ལེགས"],
+["Javanese", "Sugeng enjing"],
+["Sundanese", "Wilujeng enjing"]
+];
+
+// Rose background generation
+
+const roseBackground = document.getElementById("roseBackground");
+
+for (let i = 0; i < 35; i++) {
+    const rose = document.createElement("div");
+
+    rose.className = "rose";
+    rose.innerHTML = "🌹";
+
+    rose.style.left = Math.random() * 100 + "%";
+    rose.style.fontSize = (20 + Math.random() * 35) + "px";
+    rose.style.animationDuration = (12 + Math.random() * 20) + "s";
+    rose.style.animationDelay = (-Math.random() * 25) + "s";
+
+    roseBackground.appendChild(rose);
+}
+
+// Mobile-friendly background music.
+// Playback starts only after the visitor taps the button or selects a local audio file.
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const musicFile = document.getElementById("musicFile");
+const musicStatus = document.getElementById("musicStatus");
+let selectedMusicUrl = null;
+
+musicButton.addEventListener("click", async () => {
+    try {
+        if (backgroundMusic.paused) {
+            await backgroundMusic.play();
+            musicButton.textContent = "❚❚ Pause Music";
+            musicStatus.textContent = "Music is playing.";
+        } else {
+            backgroundMusic.pause();
+            musicButton.textContent = "▶ Play Music";
+            musicStatus.textContent = "Music paused.";
+        }
+    } catch (error) {
+        musicStatus.textContent =
+            "Could not play this audio. Choose an MP3 from your device, or check that your-song.mp3 is in the same folder as index.html.";
+        console.error("Audio playback error:", error);
+    }
+});
+
+musicFile.addEventListener("change", () => {
+    const file = musicFile.files && musicFile.files[0];
+    if (!file) return;
+
+    if (selectedMusicUrl) URL.revokeObjectURL(selectedMusicUrl);
+    selectedMusicUrl = URL.createObjectURL(file);
+    backgroundMusic.src = selectedMusicUrl;
+    backgroundMusic.load();
+    musicStatus.textContent = "Selected: " + file.name + ". Tap Play Music.";
+    musicButton.textContent = "▶ Play Music";
+});
+
+backgroundMusic.addEventListener("ended", () => {
+    musicButton.textContent = "▶ Play Music";
+});
+
+backgroundMusic.addEventListener("error", () => {
+    musicStatus.textContent =
+        "The default song could not be found. Put your-song.mp3 beside index.html or choose a song from your phone.";
+});
+
+// Greeting animation
+
+let currentIndex = 0;
+let playing = true;
+let timer;
+
+const languageElement = document.getElementById("language");
+const greetingElement = document.getElementById("greeting");
+const counterElement = document.getElementById("counter");
+
+function showGreeting() {
+
+    greetingElement.style.opacity = 0;
+
+    setTimeout(() => {
+
+        languageElement.textContent = greetings[currentIndex][0];
+        greetingElement.textContent = greetings[currentIndex][1];
+
+        counterElement.textContent =
+            (currentIndex + 1) + " / " + greetings.length + " Languages";
+
+        greetingElement.style.opacity = 1;
+
+    }, 300);
+}
+
+function nextGreeting() {
+    currentIndex = (currentIndex + 1) % greetings.length;
+    showGreeting();
+}
+
+function previousGreeting() {
+    currentIndex = (currentIndex - 1 + greetings.length) % greetings.length;
+    showGreeting();
+}
+
+function startAnimation() {
+    clearInterval(timer);
+
+    timer = setInterval(() => {
+        if (playing) nextGreeting();
+    }, 2500);
+}
+
+function toggleAnimation() {
+    playing = !playing;
+
+    document.getElementById("playButton").textContent =
+        playing ? "❚❚ Pause" : "▶ Play";
+
+    if (playing) startAnimation();
+    else clearInterval(timer);
+}
+
+// Display all 100 greetings
+
+const languageGrid = document.getElementById("languageGrid");
+
+greetings.forEach((item, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "language-card";
+
+    const name = document.createElement("strong");
+    name.textContent = (index + 1) + ". " + item[0];
+
+    const greeting = document.createElement("span");
+    greeting.textContent = item[1];
+
+    card.appendChild(name);
+    card.appendChild(greeting);
+
+    languageGrid.appendChild(card);
+});
+
+showGreeting();
+startAnimation();
+
+</script>
+
+</body>
+</html>
